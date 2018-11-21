@@ -1,4 +1,5 @@
-This is [http://editorconfig.org editorConfig] support for Free (Object) Pascal
+This is [http://editorconfig.org editorConfig] support for Free (Object) Pascal.
+The implementation is pure pascal and doesn't depend on C-core code.
 
 ==Files==
 ;edconfglob.pas
@@ -27,6 +28,14 @@ The following settings are supported:
 * charset - via CodeTools DiskEncoding proeprty
 * trim_trailing_whitespace - via SynEdit TrimTrailingWhitespaces property
 * insert_final_newline - not supported yet
+===Installation===
+:1. Start Lazarus IDE.
+:2. Select Package -> Open Package File (.lpk), select editorconfigruntime.lpk.
+:2.1 compile the package
+:3. Select Package -> Open Package File (.lpk), select lazideext/editorconfiglazext.lpk
+:3.1 compile and install the package. (this required Lazarus IDE to be rebuilt)
+:4 you're done. 
+Each time a source editor is activated, .editorconfig file would be searched for
 
 ==Todo==
 *implement the proper file-path based search
