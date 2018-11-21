@@ -1,0 +1,29 @@
+This is [http://editorconfig.org editorConfig] support for Free (Object) Pascal
+
+==Files==
+;edconfglob.pas: contains two routines for matching a filename to the pattern (file mask)
+:'''todo''': the only thing left is to support character escape for EC mask
+;editorconfigtypes.pas: read and storage of EC information 
+;editorconfigutils.pas: utility functions to get the data regarding EC
+;edconfiniutils.pas: an internal unit to parse ini file (following EC rules)
+
+==Lazarus Runtime package==
+For the ease of use in Lazarus IDE, the run-time package has been provided:
+* editorconfigruntime.lpk
+==Lazarus IDE extension==
+In lazideext directory, there's Lazarus IDE plugin that provides support for ".editorconfig" files.
+
+The plugin adds a code in Lazarus IDE to be applied every time a source editor is activated.
+On activation, the plugin searchers for ".editorconfig" file and applies the settings to the editor.
+
+The following settings are supported:
+* indent_style - via SynEdit tabToSpaces option
+* indent_size, tab_width - via SynEdit TabWidth property
+* end_of_line - via CodeTools TCodeBuffer DiskLineEnding
+* charset - via CodeTools DiskEncoding proeprty
+* trim_trailing_whitespace - via SynEdit TrimTrailingWhitespaces property
+* insert_final_newline - not supported yet
+
+==Todo==
+*implement the proper file-path based search
+*add escape characters support
