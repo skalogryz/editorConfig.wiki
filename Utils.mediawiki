@@ -4,6 +4,80 @@ Utilities unit provide the functions to actually load a .editorconfig file (popu
 Utilities unit depends on RTL units: Classes and SysUtils.
 
 If your project is avoiding those units you might not want to use the unit at all. Yet, it would provide you an example of implementation. 
+
+==Data Inspection==
+<source lang="delphi">
+function GetTabWidth(ec: TEditorConfigEntry; const defVal: integer = -1): integer;
+</source>
+If negative value is returned, then editor's default should be used.
+Otherwise the specified value should be used.
+
+
+Per editorConfigs specs, if tab_width property is undefined, indent_size should be used. The function checks for the definition of both properties and returns the corresponding value.
+
+<source lang="delphi">
+function isTabIndent(const indent_style: string): Boolean;
+</source>
+returns true, if indent_type is set to either "tab" or "tabs" (case-insensitive)
+
+otherwise returns false
+
+<source lang="delphi">
+function isSpaceIndent(const indent_style: string): Boolean;
+</source>
+returns true, if indent_type is set to either "space" or "spaces" (case-insensitive)
+
+otherwise returns false
+
+==EditorConfig LookUp==
+
+===TLookUpResult===
+<source lang="delphi">
+type
+  TLookUpResult = record
+    editorConfigFile: string;
+    filename_pattern: string;
+
+    indent_style : string;  
+    indent_size  : integer; 
+    tab_width    : integer; 
+    end_of_line  : string;  
+    charset      : string;  
+    trim_trailing_whitespace : TTriBool; 
+    insert_final_newline     : TTriBool; 
+  end;
+</source>
+The structure is used to return the result of successful look up performed.
+* editorConfigFile - the full file name of .editorconfig file where the configuration was identified
+* filename_pattern - the name of the pattern that specifies the setting (corresponds to '''name''' of TEditorConfigEntry)
+* all other fields are copy of the data fields of TEditorConfigEntry
+===LookupEditorConfig()===
+<source lang="delphi">
+function LookupEditorConfig(const FileName: RawByteString; out res: TLookUpResult; IgnoreCase: Boolean = true): Boolean; overload;
+</source>
+Performs a lookup of .editorconfig files for a UTF8 specified file path.
+If the file AND the editorconfig definition is found, the function would return true, populating '''ress''' with non blank values. The function returns false otherwise.
+
+The following overloaded functions
+<source lang="delphi">
+function LookupEditorConfig(const FileName: UnicodeString; out res: TLookUpResult; IgnoreCase: Boolean = true): Boolean; overload;
+function LookupEditorConfig(const FileName: WideString; out res: TLookUpResult; IgnoreCase: Boolean = true): Boolean; overload;
+</source>
+provide routines to read the file by it's unicode name.
+'''NOTE:''' internally they convert the file name to UTF8 and are passing the file names to ansi version LookupEditorConfig(). This is the place that might place on Windows with national characters used.
+
+===FindMatching()===
+<source lang="delphi">
+function FindMatching(const SrchFileName: string; cfg: TEditorConfigFile; IgnoreCase: Boolean): TEditorConfigEntry;
+</source>
+Searches up for "SrchFileName" in the specified configuration file option.  Note, that SrchFileName should be a relative file name relative to the directory where configuration file was read from. The function doesn't use '''filepath''' property of '''cfg'''. 
+* IgnoreCase - would ignore the file case when doing pattern matching
+
+<source lang="delphi">
+procedure InitLookupResult(out lk: TLookupResult);
+</source>
+Initialized result structure. LookupEditorConfig are calling this function, thus you don't have to call it explicitly
+
 ==Reading==
 Reading functions are provided for convenience. 
 ===ReadFromFile()===
