@@ -2,15 +2,14 @@ This is [http://editorconfig.org editorConfig] support for Free (Object) Pascal.
 The implementation is pure pascal and doesn't depend on C-core code.
 
 ==Files==
-;edconfglob.pas
+;editorconfigtypes.pas
+: data structure for editorconfig EC information 
 : contains two routines for matching a filename to the pattern (file mask)
 :'''todo''': the only thing left is to support character escape for EC mask
-;editorconfigtypes.pas
-: read and storage of EC information 
-;editorconfigutils.pas
+;editorconfigutils.pas - routines descriptions are [[Utils|here]]
 : utility functions to get the data regarding EC
-;edconfiniutils.pas
-: an internal unit to parse ini file (following EC rules)
+; utility for performing lookup of patter
+; routines for parse ini file (following EC rules)
 
 ==Lazarus Runtime package==
 For the ease of use in Lazarus IDE, the run-time package has been provided:
