@@ -6,9 +6,10 @@ Utilities unit depends on RTL units: Classes and SysUtils.
 If your project is avoiding those units you might not want to use the unit at all. Yet, it would provide you an example of implementation. 
 
 ==Ini Reading==
-These routines are provided only because FPC doesn't provide any easy way to extend IniFiles unit to support "#" char for line comments. (Which is a norm for .editorconfig). Plus the way .editorconfig file is read, doesn't require the hold the entire .ini structure in memory at all time.
-
 '''NOTE:''' in future, those routines might be removed entirely for the unit.
+
+
+These routines are provided only because FPC doesn't provide any easy way to extend IniFiles unit to support "#" char for line comments. (Which is a norm for .editorconfig). Plus the way .editorconfig file is read, doesn't require the hold the entire .ini structure in memory at all time.
 
 Over all the section doesn't really need to be publicly available, yet is still provided, if default ReadXXX routines are not satisfying the requirements.
 
