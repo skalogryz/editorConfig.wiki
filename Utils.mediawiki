@@ -29,7 +29,10 @@ returns true, if indent_type is set to either "space" or "spaces" (case-insensit
 
 otherwise returns false
 
-==EditorConfig LookUp==
+==(.editorconfig) LookUp==
+Those routines are only provided as a convenience.
+They're not implemented in the most efficient way they always read the data from the disk and don't cache any result (discarding all the structure after the look up is done).
+In heavy duty environment (i.e. when multiple files need to have .editorconfig identified at the same time), such approach would be resource wasteful. But for a simple editor or an IDE, such behavior could be considered as good-enough.
 
 ===TLookUpResult===
 <source lang="delphi">
