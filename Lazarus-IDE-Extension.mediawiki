@@ -21,3 +21,19 @@ The following settings are supported:
 ===Use===
 Each time a source editor is activated, .editorconfig file would be searched for.
 If the corresponding file is found, the plugin would automatically adjust the editor setting towards the record in the file.
+
+As an example. 
+With .editorconfig file written like this:
+ root=true
+ 
+ [*.cs]
+ indent_style=space
+ indent_size=2
+ end_of_line=lf
+
+a .cs file would open in the following manner
+[[https://github.com/skalogryz/editorConfig/raw/wikiresources/witheditorconfig.png]]
+
+while the same file opened, but with a different extension, would look a bit different (using IDE defaults)
+
+[[https://github.com/skalogryz/editorConfig/raw/wikiresources/withlazarusdefault.png]]
