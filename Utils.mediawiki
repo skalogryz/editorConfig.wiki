@@ -56,22 +56,37 @@ The structure is used to return the result of successful look up performed.
 * all other fields are copy of the data fields of TEditorConfigEntry
 ===LookupEditorConfig()===
 <source lang="delphi">
-function LookupEditorConfig(const FileName: RawByteString; out res: TLookUpResult; IgnoreCase: Boolean = true): Boolean; overload;
+function LookupEditorConfig(
+  const FileName: RawByteString; 
+  out res: TLookUpResult; 
+  IgnoreCase: Boolean = true): Boolean; overload;
 </source>
 Performs a lookup of .editorconfig files for a UTF8 specified file path.
 If the file AND the editorconfig definition is found, the function would return true, populating '''ress''' with non blank values. The function returns false otherwise.
 
 The following overloaded functions
 <source lang="delphi">
-function LookupEditorConfig(const FileName: UnicodeString; out res: TLookUpResult; IgnoreCase: Boolean = true): Boolean; overload;
-function LookupEditorConfig(const FileName: WideString; out res: TLookUpResult; IgnoreCase: Boolean = true): Boolean; overload;
+function LookupEditorConfig(
+  const FileName: UnicodeString; 
+  out res: TLookUpResult; 
+  IgnoreCase: Boolean = true
+): Boolean; overload;
+function LookupEditorConfig(
+  const FileName: WideString; 
+  out res: TLookUpResult; 
+  IgnoreCase: Boolean = true
+): Boolean; overload;
 </source>
 provide routines to read the file by it's unicode name.
 '''NOTE:''' internally they convert the file name to UTF8 and are passing the file names to ansi version LookupEditorConfig(). This is the place that might place on Windows with national characters used.
 
 ===FindMatching()===
 <source lang="delphi">
-function FindMatching(const SrchFileName: string; cfg: TEditorConfigFile; IgnoreCase: Boolean): TEditorConfigEntry;
+function FindMatching(
+  const SrchFileName: string; 
+  cfg: TEditorConfigFile; 
+  IgnoreCase: Boolean
+): TEditorConfigEntry;
 </source>
 Searches up for "SrchFileName" in the specified configuration file option.  Note, that SrchFileName should be a relative file name relative to the directory where configuration file was read from. The function doesn't use '''filepath''' property of '''cfg'''. 
 * IgnoreCase - would ignore the file case when doing pattern matching
@@ -85,20 +100,29 @@ Initialized result structure. LookupEditorConfig are calling this function, thus
 Reading functions are provided for convenience. 
 ===ReadFromFile()===
 <source lang="delphi">
-procedure ReadFromFile(dst: TEditorConfigFile; const fn: string; usePath: Boolean = true);
+procedure ReadFromFile(
+  dst: TEditorConfigFile; 
+  const fn: string; 
+  usePath: Boolean = true);
 </source>
 * Reads the .editorconfig from a file stream, where file name is specified by '''fn''' property.  The file is opened for read, allowing other programs to have any access to the file. The further loading is passed to ReadFromStream()
 * '''usePath''' indicates if '''filepath''' field of '''TEditorConfigFile''' should be populated with the value passed with '''fn'''
 * no exceptions are handled by the procedure.
 ===ReadFromStream()===
 <source lang="delphi">
-procedure ReadFromStream(dst: TEditorConfigFile; src: TStream);
+procedure ReadFromStream(
+  dst: TEditorConfigFile; 
+  src: TStream
+);
 </source>
 * Reads the .editorconfig from stream. The stream is read into TStrings and the data is acutally read from ReadFromStrings()
 * The procedure would not suppress any exceptions thrown during the stream access.
 ===ReadFromStrings()===
 <source lang="delphi">
-procedure ReadFromStrings(dst: TEditorConfigFile; str: TStrings);
+procedure ReadFromStrings(
+  dst: TEditorConfigFile; 
+  str: TStrings
+);
 </source>
 * Travels string from top to bottom, using ini parsing routines
 * Each header found becomes an entry in '''dst''' editor config. Any invalid or non editorConfig key/values are ignored
