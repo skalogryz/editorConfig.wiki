@@ -23,10 +23,10 @@ procedure ReadFromStream(dst: TEditorConfigFile; src: TStream);
 <source lang="delphi">
 procedure ReadFromStrings(dst: TEditorConfigFile; str: TStrings);
 </source>
-* Travels string from top to bottom, using ini reading routines
+* Travels string from top to bottom, using ini parsing routines
 * Each header found becomes an entry in '''dst''' editor config. Any invalid or non editorConfig key/values are ignored
 * Only '''root''' key/value recognized out of the header. Any other key values met are ignored.
-==Ini Reading==
+==Ini Parsing==
 '''NOTE:''' in future, those routines might be removed entirely for the unit.
 
 
