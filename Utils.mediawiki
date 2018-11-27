@@ -4,6 +4,25 @@ Utilities unit provide the functions to actually load a .editorconfig file (popu
 Utilities unit depends on RTL units: Classes and SysUtils.
 
 If your project is avoiding those units you might not want to use the unit at all. Yet, it would provide you an example of implementation. 
+==Reading==
+Reading functions are provided for convenience. 
+===ReadFromFile()===
+<source lang="delphi">
+procedure ReadFromFile(dst: TEditorConfigFile; const fn: string; usePath: Boolean = true);
+</source>
+* Reads the .editorconfig from file stream, where file name is specified by '''fn''' property.  The file is opened for read, allowing other programs to have any access to the file. The further loading is passed to ReadFromStream()
+* '''usePath''' indicates if '''filepath''' field of '''TEditorConfigFile''' should be populated with the value passed with '''fn'''
+* no exceptions are handled by the procedure.
+===ReadFromStream()===
+<source lang="delphi">
+procedure ReadFromStream(dst: TEditorConfigFile; src: TStream);
+</source>
+Reads the .editorconfig from stream. The procedure would not suppress any exceptions thrown during the stream access.
+The stream is read into TStrings and the data is acutally read from ReadFromStrings.
+===ReadFromStrings()===
+<source lang="delphi">
+procedure ReadFromStrings(dst: TEditorConfigFile; str: TStrings);
+</source>
 
 ==Ini Reading==
 '''NOTE:''' in future, those routines might be removed entirely for the unit.
@@ -39,8 +58,8 @@ The structure describes the parsed .ini file line
 </source>
 * ltype - type of the line identified:
 :* iltComment - it's a comment line, the first character matched the list of comment characters
-:* iltKeyValue - it's a key/value pair line "somename=value", ''value'' and ''key'' are populated with their repsective values
-:* iltHeader - it's a header line, like: [name]. Only ''value'' field is populated
+:* iltKeyValue - it's a key/value pair line "somename=value", '''value''' and '''key''' are populated with their repsective values
+:* iltHeader - it's a header line, like: [name]. Only '''value''' field is populated with the name of the header (excluding brackets)
 :* iltOther - an empty or invalid line
 ===TIniSettings===
 The structure that holds options for parsing .editorconfig (.ini) file.
