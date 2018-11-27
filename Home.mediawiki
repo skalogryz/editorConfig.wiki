@@ -2,11 +2,11 @@ This is [http://editorconfig.org editorConfig] support for Free (Object) Pascal.
 The implementation is pure pascal and doesn't depend on C-core code.
 
 ==Files==
-;editorconfigtypes.pas
+;[[Types|editorconfigtypes.pas]]
 : data structure for editorconfig EC information 
 : contains two routines for matching a filename to the pattern (file mask)
 :'''todo''': the only thing left is to support character escape for EC mask
-;editorconfigutils.pas - routines descriptions are [[Utils|here]]
+;[[Utils|editorconfigutils.pas]]
 : utility functions to get the data regarding EC
 ; utility for performing lookup of patter
 ; routines for parse ini file (following EC rules)
